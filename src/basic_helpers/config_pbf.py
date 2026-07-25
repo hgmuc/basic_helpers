@@ -1,6 +1,8 @@
 from typing import Dict, Final, Literal, Union, List, cast
 
-FnamesValid = Literal['AL', 'AN', 'AT', 'BE', 'BG', 'BIH', 'CH', 'CPV', 'CYP', 'CZ', 
+FnamesValid = Literal['AL', 'AN', 'AT', 'BE', 'BG', 'BIH', 'CH', 'CPV', 'CYP', 
+                      'CZ-JIHO', 'CZ-JIMO', 'CZ-KARL', 'CZ-KRAL', 'CZ-LIBE', 'CZ-MORA', 
+                      'CZ-OLOM', 'CZ-PARD', 'CZ-PLZE', 'CZ-STRE', 'CZ-USTE', 'CZ-VYSO', 'CZ-ZLIN', 
                       'DE-BB', 'DE-BR', 'DE-BW', 'DE-BY', 'DE-HE', 'DE-HH', 'DE-MV', 'DE-NDS', 
                       'DE-NRW', 'DE-RLP', 'DE-SA', 'DE-SAAR', 'DE-SAN', 'DE-SH', 'DE-TH', 
                       'DK', 'ES-AN', 'ES-AR', 'ES-AS', 'ES-BA', 'ES-CA', 'ES-CE', 'ES-CL', 
@@ -9,19 +11,26 @@ FnamesValid = Literal['AL', 'AN', 'AT', 'BE', 'BG', 'BIH', 'CH', 'CPV', 'CYP', '
                       'FR-ALSA', 'FR-AQUI', 'FR-AUVE', 'FR-BANO', 'FR-BOUR', 'FR-BRET', 'FR-CHAR', 
                       'FR-CNTR', 'FR-CORS', 'FR-FRCO', 'FR-HANO', 'FR-ILFR', 'FR-LARO', 'FR-LIMO', 
                       'FR-LORR', 'FR-MIPY', 'FR-NPDC', 'FR-PDLL', 'FR-PICA', 'FR-POCH', 'FR-PROV', 
-                      'FR-RALP', 'FRO', 'GB-ENG', 'GB-MAN', 'GB-SCO', 'GB-WAL', 'GR', 'GUE', 'HR', 
+                      'FR-RALP', 'FRO', 'GB-BEDF', 'GB-BERK', 'GB-DURH', 'GB-BRIS', 'GB-BUCK', 
+                      'GB-CAMB', 'GB-CHES', 'GB-CORN', 'GB-CUMB', 'GB-DERB', 'GB-DEVO', 'GB-DORS', 
+                      'GB-ESUS', 'GB-EYOR', 'GB-ESSE', 'GB-GLOU', 'GB-GLON', 'GB-GMAN', 'GB-HAMP', 
+                      'GB-HERE', 'GB-HERT', 'GB-WIGH', 'GB-KENT', 'GB-LANC', 'GB-LEIC', 'GB-LINC', 
+                      'GB-MERS', 'GB-NORF', 'GB-NYOR', 'GB-NHAM', 'GB-NORT', 'GB-NOTT', 'GB-OXFO', 
+                      'GB-RUTL', 'GB-SHRO', 'GB-SOME', 'GB-SYOR', 'GB-STAF', 'GB-SUFF', 'GB-SURR', 
+                      'GB-TYNE', 'GB-WARW', 'GB-WMID', 'GB-WSUS', 'GB-WYOR', 'GB-WILT', 'GB-WORC', 
+                      'GB-MAN', 'GB-SCO', 'GB-WAL', 'GR', 'GUE', 'HR', 
                       'HU', 'IE', 'ISL', 'IT-CTRO', 'IT-ISOL', 'IT-NEST', 'IT-NOVE', 'IT-SUD', 
                       'KO', 'LAT', 'LI', 'LIT', 'LU', 'MAC', 'MAL', 'MNT', 'MON', 
                       'NL-DR', 'NL-FL', 'NL-FR', 'NL-GE', 'NL-GR', 'NL-LI', 'NL-NB', 'NL-NH', 
-                      'NL-OV', 'NL-UT', 'NL-ZE', 'NL-ZH', 'NO', 
+                      'NL-OV', 'NL-UT', 'NL-ZE', 'NL-ZH', 'NO-NOR', 'NO-OST', 'NO-SOR', 'NO-TRO', 'NO-VES', 
                       'PL-DOL', 'PL-KUJ', 'PL-LOD', 'PL-LUBE', 'PL-LUBU', 'PL-MAL', 'PL-MAZ', 'PL-OPO', 
                       'PL-PODK', 'PL-PODL', 'PL-POM', 'PL-SLA', 'PL-SWI', 'PL-WAR', 'PL-WIE', 'PL-ZAC', 
                       'PT', 'RO', 'RS', 'SI', 'SK', 'SM', 'SW', 'TR', 'RU-KAL', 'MDA']
 
-FnamesInvalid = Literal['ARM', 'BLR', 'CY-LVL5', 'Catalunya', 'DE', 'DE-NDS_SA_TH_LVL4', 'ES2', 'FR-NW_LVL4', 
-                        'FR-O_LVL4', 'FR-SW_LVL4', 'FR2', 'GB', 'GB-ENG2', 'GB-ENG_WAL', 'GB-SCO2', 'GEO', 
+FnamesInvalid = Literal['ARM', 'BLR', 'CY-LVL5', 'Catalunya', 'CZ', 'DE', 'DE-NDS_SA_TH_LVL4', 'ES2', 'FR-NW_LVL4', 
+                        'FR-O_LVL4', 'FR-SW_LVL4', 'FR2', 'GB', 'GB-ENG', 'GB-ENG2', 'GB-ENG_WAL', 'GB-SCO2', 'GEO', 
                         'GUE-JER', 'Girona', 'IE-LVL5', 'IT', 'IT-ER_LA_PU_LVL4', 'LIT2', 'LT-SIA', 'LVL6_1', 
-                        'LVL6_2', 'LVL6_3', 'LVL6_4', 'MON2', 'NL2', 'NO2', 'OBB', 'PL', 'PT-MAD', 
+                        'LVL6_2', 'LVL6_3', 'LVL6_4', 'MON2', 'NL2', 'NO', 'NO2', 'OBB', 'PL', 'PT-MAD', 
                         'PT2', 'RU', 'RU-KAL2', 'SM1', 'SM2', 'TR2', 'UA', 'LVL6_4', 'GUE-JER', 
                         'BAY', 'FR', 'NL', 'ES']
 
@@ -35,7 +44,20 @@ fnames['AN'] = "andorra-latest.osm.pbf"
 fnames['AT'] = "austria-latest.osm.pbf"
 fnames['BE'] = "belgium-latest.osm.pbf"
 fnames['CH'] = "switzerland-latest.osm.pbf"
-fnames['CZ'] = "czech-republic-latest.osm.pbf"
+#fnames['CZ'] = "czech-republic-latest.osm.pbf"
+fnames['CZ-JIHO'] = "jihocesky-latest.osm.pbf"       # Südböhmen
+fnames['CZ-JIMO'] = "jihomoravsky-latest.osm.pbf"    # Südmähren (Brünn bis Niederösterreich)
+fnames['CZ-KARL'] = "karlovarsky-latest.osm.pbf"     # Karlovary / Karlsbad
+fnames['CZ-KRAL'] = "kralovehradecky-latest.osm.pbf" # Hradec Kralove
+fnames['CZ-LIBE'] = "liberecky-latest.osm.pbf"       # Liberec
+fnames['CZ-MORA'] = "moravskoslezky-latest.osm.pbf"  # Mährisch-Schlesien
+fnames['CZ-OLOM'] = "olomoucky-latest.osm.pbf"    # Olomouc
+fnames['CZ-PARD'] = "pardubicky-latest.osm.pbf"   # Pardubice
+fnames['CZ-PLZE'] = "plzensky-latest.osm.pbf"     # Pilsen
+fnames['CZ-STRE'] = "stredocesky-latest.osm.pbf"  # Mittelböhmen = PRAHA und Umland
+fnames['CZ-USTE'] = "ustecky-latest.osm.pbf"      # Usti nad Labem
+fnames['CZ-VYSO'] = "vysocina-latest.osm.pbf"     # "Hochland" - westlich von Brünn (zwischen Südböhmen und Südmähren)
+fnames['CZ-ZLIN'] = "zlinsky-latest.osm.pbf"      # Zlin
 fnames['DE-BB'] = "brandenburg-latest.osm.pbf"
 fnames['DE-BR'] = "bremen-latest.osm.pbf"
 fnames['DE-BW'] = "baden-wuerttemberg-latest.osm.pbf"
@@ -123,22 +145,22 @@ fnames['NL-ZH'] = "zuid-holland-latest.osm.pbf"
 #fnames['NL'] = "netherlands-latest.osm.pbf"
 
 #fnames['PL'] = "poland-latest.osm.pbf"
-fnames['PL-DOL'] = "dolnoslaskie-latest.osm.pbf"
-fnames['PL-KUJ'] = "kujawsko-pomorskie-latest.osm.pbf"
-fnames['PL-LOD'] = "lodzkie-latest.osm.pbf"
-fnames['PL-LUBE'] = "lubelskie-latest.osm.pbf"
-fnames['PL-LUBU'] = "lubuskie-latest.osm.pbf"
-fnames['PL-MAL'] = "malopolskie-latest.osm.pbf"
-fnames['PL-MAZ'] = "mazowieckie-latest.osm.pbf"
-fnames['PL-OPO'] = "opolskie-latest.osm.pbf"
-fnames['PL-PODK'] = "podkarpackie-latest.osm.pbf"
+fnames['PL-DOL'] = "dolnoslaskie-latest.osm.pbf"            # Niederschlesien
+fnames['PL-KUJ'] = "kujawsko-pomorskie-latest.osm.pbf"      # Kujawien-Pommern
+fnames['PL-LOD'] = "lodzkie-latest.osm.pbf"                 # Lodz
+fnames['PL-LUBE'] = "lubelskie-latest.osm.pbf"              # Lublin
+fnames['PL-LUBU'] = "lubuskie-latest.osm.pbf"               # Lebusz
+fnames['PL-MAL'] = "malopolskie-latest.osm.pbf"             # Kleinpolen
+fnames['PL-MAZ'] = "mazowieckie-latest.osm.pbf"                    
+fnames['PL-OPO'] = "opolskie-latest.osm.pbf"                # Oppeln
+fnames['PL-PODK'] = "podkarpackie-latest.osm.pbf"           # Karpatenvorland
 fnames['PL-PODL'] = "podlaskie-latest.osm.pbf"
-fnames['PL-POM'] = "pomorskie-latest.osm.pbf"
-fnames['PL-SLA'] = "slaskie-latest.osm.pbf"
-fnames['PL-SWI'] = "swietokrzyskie-latest.osm.pbf"
-fnames['PL-WAR'] = "warminsko-mazurskie-latest.osm.pbf"
-fnames['PL-WIE'] = "wielkopolskie-latest.osm.pbf"
-fnames['PL-ZAC'] = "zachodniopomorskie-latest.osm.pbf"
+fnames['PL-POM'] = "pomorskie-latest.osm.pbf"               # Pommern
+fnames['PL-SLA'] = "slaskie-latest.osm.pbf"                 # Schlesien
+fnames['PL-SWI'] = "swietokrzyskie-latest.osm.pbf"          
+fnames['PL-WAR'] = "warminsko-mazurskie-latest.osm.pbf"     # Ermland-Masuren
+fnames['PL-WIE'] = "wielkopolskie-latest.osm.pbf"           # Großpolen
+fnames['PL-ZAC'] = "zachodniopomorskie-latest.osm.pbf"      # Westpommern
 #fnames['PL'] = "poland-latest.osm.pbf"
 fnames['PT'] = "portugal-latest.osm.pbf"
 fnames['RS'] = "serbia-latest.osm.pbf"
@@ -147,9 +169,63 @@ fnames['SK'] = "slovakia-latest.osm.pbf"
 fnames['SM'] = "san-marino-overpass.osm.bz2"
 fnames['MON'] = "monaco-latest.osm.pbf"
 
-fnames['NO'] = 'ext/norway-latest.osm.pbf'
+#fnames['NO'] = 'ext/norway-latest.osm.pbf'
+fnames['NO-NOR'] = 'ext/nord-norge-latest.osm.pbf'
+fnames['NO-OST'] = 'ext/ostlandet-latest.osm.pbf'
+fnames['NO-SOR'] = 'ext/sorlandet-latest.osm.pbf'
+fnames['NO-TRO'] = 'ext/trondelag-latest.osm.pbf'
+fnames['NO-VES'] = 'ext/vestlandet-latest.osm.pbf'
+
 fnames['FI'] = 'ext/finland-latest.osm.pbf'
-fnames['GB-ENG'] = 'ext/england-latest.osm.pbf'
+#fnames['GB-ENG'] = 'ext/england-latest.osm.pbf'
+fnames['GB-BEDF'] = 'ext/bedfordshire-latest.osm.pbf'
+fnames['GB-BERK'] = 'ext/berkshire-latest.osm.pbf'
+fnames['GB-BRIS'] = 'ext/bristol-latest.osm.pbf'
+fnames['GB-BUCK'] = 'ext/buckinghamshire-latest.osm.pbf'
+fnames['GB-CAMB'] = 'ext/cambridgeshire-latest.osm.pbf'
+fnames['GB-CHES'] = 'ext/chesire-latest.osm.pbf'
+fnames['GB-CORN'] = 'ext/cornwall-latest.osm.pbf'
+fnames['GB-CUMB'] = 'ext/cumbria-latest.osm.pbf'
+fnames['GB-DERB'] = 'ext/derbyshire-latest.osm.pbf'
+fnames['GB-DEVO'] = 'ext/devon-latest.osm.pbf'
+fnames['GB-DORS'] = 'ext/dorset-latest.osm.pbf'
+fnames['GB-DURH'] = 'ext/durham-latest.osm.pbf'
+fnames['GB-ESUS'] = 'ext/east-sussex-latest.osm.pbf'
+fnames['GB-EYOR'] = 'ext/east-yorkshire-with-hull-latest.osm.pbf'
+fnames['GB-ESSE'] = 'ext/essex-latest.osm.pbf'
+fnames['GB-GLOU'] = 'ext/gloucestershire-latest.osm.pbf'
+fnames['GB-GLON'] = 'ext/greater-london-latest.osm.pbf'
+fnames['GB-GMAN'] = 'ext/greater-manchester-latest.osm.pbf'
+fnames['GB-HAMP'] = 'ext/hampshire-latest.osm.pbf'
+fnames['GB-HERE'] = 'ext/herefordshire-latest.osm.pbf'
+fnames['GB-HERT'] = 'ext/hertfordshire-latest.osm.pbf'
+fnames['GB-WIGH'] = 'ext/isle-of-wight-latest.osm.pbf'
+fnames['GB-KENT'] = 'ext/kent-latest.osm.pbf'
+fnames['GB-LANC'] = 'ext/lancashire-latest.osm.pbf'
+fnames['GB-LEIC'] = 'ext/leicestershire-latest.osm.pbf'
+fnames['GB-LINC'] = 'ext/lincolnshire-latest.osm.pbf'
+fnames['GB-MERS'] = 'ext/merseyside-latest.osm.pbf'
+fnames['GB-NORF'] = 'ext/norfolk-latest.osm.pbf'
+fnames['GB-NYOR'] = 'ext/north-yorkshire-latest.osm.pbf'
+fnames['GB-NHAM'] = 'ext/northamptonshire-latest.osm.pbf'
+fnames['GB-NORT'] = 'ext/northumberland-latest.osm.pbf'
+fnames['GB-NOTT'] = 'ext/nottinghamshire-latest.osm.pbf'
+fnames['GB-OXFO'] = 'ext/oxfordshire-latest.osm.pbf'
+fnames['GB-RUTL'] = 'ext/rutland-latest.osm.pbf'
+fnames['GB-SHRO'] = 'ext/shropshire-latest.osm.pbf'
+fnames['GB-SOME'] = 'ext/somerset-latest.osm.pbf'
+fnames['GB-SYOR'] = 'ext/south-yorkshire-latest.osm.pbf'
+fnames['GB-STAF'] = 'ext/staffordshire-latest.osm.pbf'
+fnames['GB-SUFF'] = 'ext/suffolk-latest.osm.pbf'
+fnames['GB-SURR'] = 'ext/surrey-latest.osm.pbf'
+fnames['GB-TYNE'] = 'ext/tyne-and-wear-latest.osm.pbf'
+fnames['GB-WARW'] = 'ext/warwickshire-latest.osm.pbf'
+fnames['GB-WMID'] = 'ext/west-midlands-latest.osm.pbf'
+fnames['GB-WSUS'] = 'ext/west-sussex-latest.osm.pbf'
+fnames['GB-WYOR'] = 'ext/west-yorkshire-latest.osm.pbf'
+fnames['GB-WILT'] = 'ext/wilshire-latest.osm.pbf'
+fnames['GB-WORC'] = 'ext/worcestershire-latest.osm.pbf'
+
 fnames['GB-SCO'] = 'ext/scotland-latest.osm.pbf'
 fnames['GB-WAL'] = 'ext/wales-latest.osm.pbf'
 fnames['GB-MAN'] = 'ext/isle-of-man-latest.osm.pbf'
@@ -228,19 +304,27 @@ fnames['FR-SW_LVL4'] = 'admin/fr_SW_lvl4.osm'
 ext_fnames2: list[FnamesValid] = ['TR', 'GR', 'BG', 'AL', 'KO']
 ext_fnames3: list[FnameKeys] = ['RU-KAL', 'CPV', 'UA', 'MDA', 'ARM', 'BLR', 'GEO']
 ext_fnames: list[FnamesValid] = [
-    'NO', 'RO', 'GB-ENG', 'MNT', 'LIT', 'SW', 'IE', 'MAC', 'EST', 'BIH', 'GB-WAL', 
-    'MAL', 'FI', 'GUE', 'GB-SCO', 'LAT', 'GB-MAN', 'CYP', 'ISL', 'FRO']
+    'SW', 'NO-NOR', 'NO-OST', 'NO-SOR', 'NO-TRO', 'NO-VES', 
+    'RO', 'MNT', 'GB-BEDF', 'GB-BERK', 'GB-DURH', 'GB-BRIS', 'GB-BUCK', 
+    'GB-CAMB', 'GB-CHES', 'GB-CORN', 'GB-CUMB', 'GB-DERB', 'GB-DEVO', 'GB-DORS', 
+    'GB-ESUS', 'GB-EYOR', 'GB-ESSE', 'GB-GLOU', 'GB-GLON', 'GB-GMAN', 'GB-HAMP', 
+    'GB-HERE', 'GB-HERT', 'GB-WIGH', 'GB-KENT', 'GB-LANC', 'GB-LEIC', 'GB-LINC', 
+    'GB-MERS', 'GB-NORF', 'GB-NYOR', 'GB-NHAM', 'GB-NORT', 'GB-NOTT', 'GB-OXFO', 
+    'GB-RUTL', 'GB-SHRO', 'GB-SOME', 'GB-SYOR', 'GB-STAF', 'GB-SUFF', 'GB-SURR', 
+    'GB-TYNE', 'GB-WARW', 'GB-WMID', 'GB-WSUS', 'GB-WYOR', 'GB-WILT', 'GB-WORC',     
+    'GB-SCO', 'FI', 'LIT', 'IE', 'MAC', 'EST', 'BIH', 'GB-WAL', 
+    'MAL', 'GUE', 'LAT', 'GB-MAN', 'CYP', 'ISL', 'FRO']
 
 ext_fnames_admin: list[FnamesInvalid] = [
-    'NO2', 'PT2', 'GB', 'GB-ENG2', 'GB-SCO2', 'LIT2', 'PT-MAD', 'IE-LVL5', 'LT-SIA', 
-    'CY-LVL5', 'RU-KAL2', 'DE', 'PL', 'IT', 'SM1', 'SM2', #'DE-NDS_SA_TH_LVL4', 
+    'NO2', 'PT2', 'GB', 'GB-ENG2', 'GB-SCO2', 'LIT2', 'PT-MAD', 'IE-LVL5', 
+    'LT-SIA', 'CY-LVL5', 'RU-KAL2', 'DE', 'PL', 'IT', 'SM1', 'SM2', #'DE-NDS_SA_TH_LVL4', 
     'IT-ER_LA_PU_LVL4', 'FR-NW_LVL4', 'GB-ENG_WAL', 'GUE-JER', 'LVL6_4']
 
-# FR, IT, NL etc sind excluded, weil stattdessen die regionalen Files verwendet werden.
+# CZ, FR, IT, NL, NO, GB-ENG, ES, PL, DE etc sind excluded, weil stattdessen die regionalen Files verwendet werden.
 excl_fnames: List[FnameKeys] = [
-    'OBB', 'BAY', 'CPV', 'RU-KAL', 'FR', 'IT', 'PL', 'NL', 
+    'CZ', 'NO', 'OBB', 'BAY', 'CPV', 'RU-KAL', 'FR', 'IT', 'PL', 'NL', 
     'DE', 'IT', 'SM1', 'DE-NDS_SA_TH_LVL4', 'FR-O_LVL4', 'FR-SW_LVL4', 
-    'FR-NW_LVL4', 'GB-ENG_WAL', 
+    'FR-NW_LVL4', 'GB-ENG_WAL', 'GB-ENG',
     'GUE-JER', 'LVL6_1', 'LVL6_2', 'LVL6_3', 'LVL6_4', 'IT-ER_LA_PU_LVL4', 
     'ES', 'MON2', 'NL2', 'FR2', 'ES2', 'Catalunya', 'Girona', 'RU', 'TR2']
 
@@ -272,13 +356,65 @@ fnames_translit: List[FnameKeys] = fnames_cyr + fnames_el + fnames_other_writing
 AFR_CTRYS: list[str] = ['canary-islands', 'cape-verde']
 
 upd_packages: UpdatePkgs = {
-    0: {'norway': 'norway', 'finland': 'finland',
+    0: {'finland': 'finland',
+        #'norway': 'norway', 
+        'norway-nord_norge': 'nord-norge', 'norway-ostlandet': 'ostlandet', 'norway-sorlandet': 'sorlandet', 
+        'norway-trondelag': 'trondelag', 'norway-vestlandet': 'vestlandet', 
+
         # UK - Update funktioniert zurzeit nicht, da sich die Server URL geändert hat,
         # und diese ist auch Bestandteil des PBF Files. Das PBF File zeigt noch auf GB statt auf UK.
         # Am besten vollständigen PBFs nochmal komplett von UK herunterladen.
         
         # NEUE URL Update Pfade
-        'united_kingdom-england': 'england', 'united_kingdom-scotland': 'scotland', 
+        #'united_kingdom-england': 'england', 
+        'united_kingdom-england-bedfordshire': 'bedfordshire',
+        'united_kingdom-england-berkshire': 'berkshire',
+        'united_kingdom-england-bristol': 'bristol',
+        'united_kingdom-england-buckinghamshire': 'buckinghamshire',
+        'united_kingdom-england-cambridgeshire': 'cambridgeshire',
+        'united_kingdom-england-chesire': 'chesire',
+        'united_kingdom-england-cornwall': 'cornwall',
+        'united_kingdom-england-cumbria': 'cumbria',
+        'united_kingdom-england-derbyshire': 'derbyshire',
+        'united_kingdom-england-devon': 'devon',
+        'united_kingdom-england-dorset': 'dorset',
+        'united_kingdom-england-durham': 'durham',
+        'united_kingdom-england-east_sussex': 'east-sussex',
+        'united_kingdom-england-east_yorkshire_with_hull': 'east-yorkshire-with-hull-latest',
+        'united_kingdom-england-essex': 'essex',
+        'united_kingdom-england-gloucestershire': 'gloucestershire',
+        'united_kingdom-england-greater-london': 'greater-london',
+        'united_kingdom-england-greater-manchester': 'greater-manchester',
+        'united_kingdom-england-hampshire': 'hampshire',
+        'united_kingdom-england-herefordshire': 'herefordshire',
+        'united_kingdom-england-hertfordshire': 'hertfordshire',
+        'united_kingdom-england-isle-of-wight': 'isle-of-wight',
+        'united_kingdom-england-kent': 'kent',
+        'united_kingdom-england-lancashire': 'lancashire',
+        'united_kingdom-england-leicestershire': 'leicestershire',
+        'united_kingdom-england-lincolnshire': 'lincolnshire',
+        'united_kingdom-england-merseyside': 'merseyside',
+        'united_kingdom-england-norfolk': 'norfolk',
+        'united_kingdom-england-north-yorkshire': 'north-yorkshire',
+        'united_kingdom-england-northumberland': 'northumberland',
+        'united_kingdom-england-northamptonshire': 'northamptonshire',
+        'united_kingdom-england-nottinghamshire': 'nottinghamshire',
+        'united_kingdom-england-oxfordshire': 'oxfordshire',
+        'united_kingdom-england-rutland': 'rutland',
+        'united_kingdom-england-shropshire': 'shropshire',
+        'united_kingdom-england-somerset': 'somerset',
+        'united_kingdom-england-south-yorkshire': 'south-yorkshire',
+        'united_kingdom-england-staffordshire': 'staffordshire',
+        'united_kingdom-england-suffolk': 'suffolk',
+        'united_kingdom-england-surrey': 'surrey',
+        'united_kingdom-england-tyne-and-wear': 'tyne-and-wear',
+        'united_kingdom-england-warwickshire': 'warwickshire',
+        'united_kingdom-england-west-midlands': 'west-midlands',
+        'united_kingdom-england-west-sussex': 'west-sussex',
+        'united_kingdom-england-west-yorkshire': 'west-yorkshire',
+        'united_kingdom-england-wilshire': 'wilshire',
+        'united_kingdom-england-worcestershire': 'worcestershire',
+        'united_kingdom-scotland': 'scotland', 
         'united_kingdom-wales': 'wales',                     
         
         # DEPRECATED - alte URL Update Pfade
@@ -314,7 +450,14 @@ upd_packages: UpdatePkgs = {
         'germany-mecklenburg_vorpommern': 'mecklenburg-vorpommern', 'germany-thueringen': 'thueringen',
         'andorra': 'andorra', 'liechtenstein': 'liechtenstein', },
     3: {'luxembourg': 'luxembourg', 'monaco': 'monaco', 'netherlands-drenthe': 'drenthe', 
-        'slovenia': 'slovenia', 'czech_republic': 'czech-republic', 'austria': 'austria',  
+        'slovenia': 'slovenia', 'austria': 'austria',  
+        'czech_republic-jihocesky': 'jihocesky', 'czech_republic-jihomoravsky': 'jihomoravsky', 
+        'czech_republic-karlovarsky': 'karlovarsky', 'czech_republic-kralovehradecky': 'kralovehradecky', 
+        'czech_republic-moravskoslezky': 'moravskoslezky', 'czech_republic-olomoucky': 'olomoucky', 
+        'czech_republic-liberecky': 'liberecky', 'czech_republic-pardubicky': 'pardubicky', 
+        'czech_republic-plzensky': 'plzensky', 'czech_republic-stredocesky': 'stredocesky', 
+        'czech_republic-ustecky': 'ustecky', 'czech_republic-vysocina': 'vysocina', 
+        'czech_republic-zlinsky': 'zlinsky', 
         'belgium': 'belgium', 'netherlands-flevoland': 'flevoland', 
         'netherlands-friesland': 'friesland', 'netherlands-gelderland': 'gelderland', 
         'netherlands-groningen': 'groningen', 'netherlands-limburg': 'limburg', 
@@ -346,8 +489,10 @@ upd_packages: UpdatePkgs = {
 
 # Liste der Regionen rund um DE für genauere Auswertung der Tags / Conditional Tags gemacht wird
 REL_KEYS: list[str] = [
-    'AT', 'CH', 'LI', 'CZ', 'LU', 'BE', 'SI', 'DK', 'IT-NEST', 
-    'IT-NOVE', 'FR-ALSA', 'FR-CHAR', 'FR-FRCO', 'FR-LORR']
+    'AT', 'CH', 'LI', 'CZ-JIHO', 'CZ-KARL', 'CZ-LIBE', 'CZ-STRE',
+    'CZ-PLZE', 'CZ-USTE', 'LU', 'BE', 'SI', 'DK', 'IT-NEST', 
+    'IT-NOVE', 'FR-ALSA', 'FR-CHAR', 'FR-FRCO', 'FR-LORR', 
+    'PL-DOL', 'PL-LUBU', 'PL-ZAC']
 
 REL_KEYS += [k for k in fname_list if k.startswith("DE-")]
 REL_KEYS += [k for k in fname_list if k.startswith("NL-")]
