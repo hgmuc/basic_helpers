@@ -13,6 +13,9 @@ dist/
 build/
 *.egg-info/
 
+# Generated files
+src/basic_helpers/_version.py
+
 # Coverage reports
 .coverage
 htmlcov/
