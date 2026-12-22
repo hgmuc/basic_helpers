@@ -4,19 +4,38 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.14"]
+
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ matrix.python-version }}
 
-      - run: pip install -e .[dev,typecheck]
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev,typecheck]"
 
-      - run: pytest -m "not integration"
+      - name: Ruff lint
+        run: ruff check .
 
-      - run: mypy src/
+      - name: Ruff format
+        run: ruff format --check .
+
+      - name: Tests
+        run: pytest -m "not integration and not localdata" --cov=basic_helpers
+
+      - name: Type checking
+        run: mypy src/
