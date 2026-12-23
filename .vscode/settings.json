@@ -1,6 +1,9 @@
 {
     "python-envs.defaultEnvManager": "ms-python.python:conda",
     "python-envs.defaultPackageManager": "ms-python.python:conda",
+    "python.condaPath": "C:\\Tools\\miniconda\\Scripts\\conda.exe",
+    "python.terminal.activateEnvironment": true,
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
 
     "python.analysis.typeCheckingMode": "basic",
     "python.testing.pytestEnabled": true,
