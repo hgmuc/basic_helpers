@@ -9,8 +9,8 @@ dynamic = ["version"]
 description = "File helpers and global config params."
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = ["shapely>=2.1", "numpy>=2.3", "typing_extensions>=4.15", 
-                "requests>=2.32", "beautifulsoup4>=4.13"]  # only Numpy, Pandas and custom packages; not Python standard libraries like gzip, zipfile, ...
+dependencies = ["shapely>=2.1", "numpy>=2.3", "pandas>=2.3",
+                "typing_extensions>=4.15", "requests>=2.32", "beautifulsoup4>=4.13"]  # only Numpy, Pandas and custom packages; not Python standard libraries like gzip, zipfile, ...
 
 [project.optional-dependencies]
 dev = [
