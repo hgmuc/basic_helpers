@@ -1,31 +1,32 @@
+from typing import Any
+
 import numpy as np
 import numpy.typing as npt
-from typing import TypeAlias, Any
 
-OsmAdminId: TypeAlias = int
-OsmAdminIdStr: TypeAlias = str
+type OsmAdminId = int
+type OsmAdminIdStr = str
 
 
-FlexNumeric: TypeAlias = int | float | np.floating
-CoordVal: TypeAlias = float | int | np.floating
-MVal: TypeAlias = FlexNumeric
-Coordinate: TypeAlias =  tuple[CoordVal, CoordVal] | list[CoordVal]
-CoordinateInt: TypeAlias = tuple[int, int] | list[int]
-CoordinateM: TypeAlias =  tuple[FlexNumeric, FlexNumeric] | list[FlexNumeric]
-BBox: TypeAlias = tuple[CoordVal, CoordVal, CoordVal, CoordVal] | list[CoordVal]
-BBoxInt: TypeAlias = tuple[int, int, int, int] | list[int]
-BBoxM: TypeAlias = tuple[MVal, MVal, MVal, MVal] | list[MVal]
-ElevInt: TypeAlias = int
-Elev: TypeAlias = int | float | np.floating
+type FlexNumeric = int | float | np.floating
+type CoordVal = float | int | np.floating
+type MVal = FlexNumeric
+type Coordinate = tuple[CoordVal, CoordVal] | list[CoordVal]
+type CoordinateInt = tuple[int, int] | list[int]
+type CoordinateM = tuple[FlexNumeric, FlexNumeric] | list[FlexNumeric]
+type BBox = tuple[CoordVal, CoordVal, CoordVal, CoordVal] | list[CoordVal]
+type BBoxInt = tuple[int, int, int, int] | list[int]
+type BBoxM = tuple[MVal, MVal, MVal, MVal] | list[MVal]
+type ElevInt = int
+type Elev = int | float | np.floating
 
-Url: TypeAlias = str
+type Url = str
 
-ElevArr: TypeAlias = npt.NDArray[np.integer[Any] | np.floating[Any]]
+type ElevArr = npt.NDArray[np.integer[Any] | np.floating[Any]]
 
-OsmNodeId: TypeAlias = int
-OsmWayId: TypeAlias = int
-OsmRelatId: TypeAlias = int
-OsmAreaId: TypeAlias = int
+type OsmNodeId = int
+type OsmWayId = int
+type OsmRelatId = int
+type OsmAreaId = int
 
-TagVal: TypeAlias = str | int | None
-TagsDict: TypeAlias = dict[str, TagVal]
+type TagVal = str | int | None
+type TagsDict = dict[str, TagVal]
