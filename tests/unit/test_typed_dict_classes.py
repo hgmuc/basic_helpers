@@ -97,7 +97,7 @@ def test_code2admin_dict_composition():
 def test_special_keys_literals():
     """Ensure all defined SpecialKeys are valid keys in the structure."""
 
-    allowed_keys = get_args(SpecialKey)
+    allowed_keys = get_args(SpecialKey.__value__)
     assert "ids" in allowed_keys
     assert "cells" in allowed_keys
     assert "bbox" in allowed_keys
