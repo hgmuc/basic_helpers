@@ -1,9 +1,19 @@
+# tests/unit/test_config_cond_tags.py
+
 import pytest
+
 from basic_helpers.config_cond_tags import (
-    COND_TAGS, MONTH_LS, MONTH_CORR, WEEKDAY_VALS, 
-    WEEKDAY_MAP_DICT, ACTION_KW, FIX_ACTION_KW, 
-    CLEAN_CONDS, RND_TIME_COND_REF_DATES
+    ACTION_KW,
+    CLEAN_CONDS,
+    COND_TAGS,
+    FIX_ACTION_KW,
+    MONTH_CORR,
+    MONTH_LS,
+    RND_TIME_COND_REF_DATES,
+    WEEKDAY_MAP_DICT,
+    WEEKDAY_VALS,
 )
+
 
 def test_cond_tags_integrity():
     """Verify COND_TAGS is a set of strings and contains expected core tags."""
@@ -11,11 +21,12 @@ def test_cond_tags_integrity():
     assert "access:conditional" in COND_TAGS
     assert len(COND_TAGS) == 8
 
+
 def test_month_constants():
     """Verify month list and correction mapping."""
     assert len(MONTH_LS) == 12
     assert MONTH_LS[0] == "Jan"
-    
+
     # Check specific mappings
     assert MONTH_CORR["Januar"] == "Jan"
     assert MONTH_CORR["Mär"] == "Mar"
@@ -24,11 +35,12 @@ def test_month_constants():
     for short_month in MONTH_CORR.values():
         assert short_month in MONTH_LS
 
+
 def test_weekday_constants():
     """Verify weekday values and mapping dictionary."""
     assert len(WEEKDAY_VALS) == 9  # Mo-Su + PH, SH
     assert "PH" in WEEKDAY_VALS
-    
+
     # Check specific mappings
     assert WEEKDAY_MAP_DICT["Sunday"] == "Su"
     assert WEEKDAY_MAP_DICT["Di"] == "Tu"
@@ -37,10 +49,11 @@ def test_weekday_constants():
 
     assert len(WEEKDAY_MAP_DICT) == 59
 
+
 def test_action_keywords_structure():
     """Verify ACTION_KW dictionary structure and value types."""
     assert isinstance(ACTION_KW, dict)
-    for key, value in ACTION_KW.items():
+    for _, value in ACTION_KW.items():
         assert isinstance(value, tuple)
         assert len(value) == 2
         assert isinstance(value[0], str)
@@ -50,6 +63,7 @@ def test_action_keywords_structure():
     assert ACTION_KW["no"] == ("no", None)
     assert len(ACTION_KW) == 22
 
+
 def test_fix_action_keywords():
     """Verify fix mappings for common tagging errors."""
     assert FIX_ACTION_KW["-1"] == "yes_opposite"
@@ -58,17 +72,19 @@ def test_fix_action_keywords():
 
     assert len(FIX_ACTION_KW) == 7
 
+
 def test_clean_conds_integrity():
     """Verify CLEAN_CONDS contains the expected sample size for processing."""
     assert isinstance(CLEAN_CONDS, set)
     # Testing the specific length of the set provided in the snippet
     assert len(CLEAN_CONDS) == 41
 
+
 def test_reference_dates_format():
     """Verify RND_TIME_COND_REF_DATES are valid 5-tuples of integers."""
     assert isinstance(RND_TIME_COND_REF_DATES, set)
     assert len(RND_TIME_COND_REF_DATES) == 500
-    
+
     for date_tuple in RND_TIME_COND_REF_DATES:
         assert isinstance(date_tuple, tuple)
         assert len(date_tuple) == 5
@@ -80,6 +96,7 @@ def test_reference_dates_format():
         assert 1 <= day <= 31
         assert 0 <= hour <= 23
         assert 0 <= minute <= 59
+
 
 @pytest.mark.parametrize("key", ["Januar", "February", "Mär", "Aprile"])
 def test_month_corr_keys(key):

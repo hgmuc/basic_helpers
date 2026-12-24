@@ -1,5 +1,7 @@
 import pytest
+
 from basic_helpers import config_tags
+
 
 class TestConfigTagSets:
     """Validates the integrity and sizing of OSM tag configurations."""
@@ -77,7 +79,7 @@ class TestConfigTagSets:
         good = config_tags.HIKE_SURFACE_GOOD
         ok = config_tags.HIKE_SURFACE_OK
         poor = config_tags.HIKE_SURFACE_POOR
-        
+
         # Check for overlaps (should be empty sets)
         assert good.isdisjoint(ok)
         assert ok.isdisjoint(poor)
@@ -141,4 +143,3 @@ class TestConfigTagSets:
         assert config_tags.WATER_TYPE_PRIO["lake"] == 0
         assert config_tags.WATER_TYPE_PRIO["river"] == 1  # From WATERWAY_TYPES
         assert config_tags.WATER_TYPE_PRIO[None] == 99
-
