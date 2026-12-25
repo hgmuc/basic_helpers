@@ -47,8 +47,8 @@ def test_fname_list_filtering():
     for key in ext_fnames_admin:
         assert key not in fname_list, f"{key} (external) should have been excluded from fname_list"
 
-    assert len(fname_list) == 117  # 105
-    assert len(excl_fnames) == 34  # 31
+    assert len(fname_list) == 116  # 105
+    assert len(excl_fnames) == 35  # 31
     assert len(ext_fnames) == 70  # 20
     assert len(ext_fnames2) == 5
     assert len(ext_fnames3) == 7

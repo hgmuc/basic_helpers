@@ -19,6 +19,10 @@ def test_binnen_regions_not_empty():
     assert len(config.BINNEN_REGIONS) > 0
     assert "DE-BY" in config.BINNEN_REGIONS
     assert "AT" in config.BINNEN_REGIONS
+    assert "CZ-KRAL" in config.BINNEN_REGIONS
+    assert "NO-OST" in config.BINNEN_REGIONS
+    assert "GB-BEDF" in config.BINNEN_REGIONS
+    assert "GB-DURH" not in config.BINNEN_REGIONS
 
 
 def test_country_map_integrity():
@@ -26,6 +30,15 @@ def test_country_map_integrity():
     # Check if critical mappings exist
     assert config.FNAME_ADMIN_CTRY_MAP["DE-BY"] == "DE"
     assert config.FNAME_ADMIN_CTRY_MAP["SW"] == "SE"
+    assert config.FNAME_ADMIN_CTRY_MAP["AN"] == "AD"
+    assert config.FNAME_ADMIN_CTRY_MAP["CZ-JIMO"] == "CZ"
+    assert config.FNAME_ADMIN_CTRY_MAP["NO-OST"] == "NO"
+    assert config.FNAME_ADMIN_CTRY_MAP["NO-NOR"] == "NO"
+    assert config.FNAME_ADMIN_CTRY_MAP["NO-SOR"] == "NO"
+    assert config.FNAME_ADMIN_CTRY_MAP["NO-TRO"] == "NO"
+    assert config.FNAME_ADMIN_CTRY_MAP["GB-HERE"] == "GB"
+    assert config.FNAME_ADMIN_CTRY_MAP["GB-LANC"] == "GB"
+    assert config.FNAME_ADMIN_CTRY_MAP["GB-GLON"] == "GB"
 
     # Logic check: No empty keys or values
     for key, value in config.FNAME_ADMIN_CTRY_MAP.items():
