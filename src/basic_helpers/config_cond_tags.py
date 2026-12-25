@@ -223,6 +223,9 @@ CLEAN_CONDS: Final[set[str]] = {
     "(until 2021-08-14 )",
 }
 
+# Randomly generated reference dates for testing conditional tag parsing
+# Year is dynamically updated to current year in osm package
+# Dates cover only warmer months (March to October) and valid days for each month
 RND_TIME_COND_REF_DATES: set[tuple[int, int, int, int, int]] = set(
     [
         (2023, 7, 24, 14, 17),
