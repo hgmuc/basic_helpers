@@ -1,6 +1,6 @@
 from typing import Final, Literal, cast
 
-FnamesValid = Literal[
+type FnamesValid = Literal[
     "AL",
     "AN",
     "AT",
@@ -198,7 +198,7 @@ FnamesValid = Literal[
     "MDA",
 ]
 
-FnamesInvalid = Literal[
+type FnamesInvalid = Literal[
     "ARM",
     "BLR",
     "CY-LVL5",
@@ -250,9 +250,9 @@ FnamesInvalid = Literal[
     "ES",
 ]
 
-FnameKeys = FnamesValid | FnamesInvalid
+type FnameKeys = FnamesValid | FnamesInvalid
 
-UpdatePkgs = dict[int, dict[str, str]]
+type UpdatePkgs = dict[int, dict[str, str]]
 
 # OSM files config
 fnames: Final[dict[FnameKeys, str]] = {}
