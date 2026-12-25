@@ -629,6 +629,7 @@ excl_fnames: list[FnameKeys] = [
     "PL",
     "NL",
     "DE",
+    "DE-BR",  # Bremen is included in Niedersachsen (DE-NDS), so DE-BR is excluded
     "IT",
     "SM1",
     "DE-NDS_SA_TH_LVL4",
@@ -701,9 +702,6 @@ upd_packages: UpdatePkgs = {
         "norway-sorlandet": "sorlandet",
         "norway-trondelag": "trondelag",
         "norway-vestlandet": "vestlandet",
-        # UK - Update funktioniert zurzeit nicht, da sich die Server URL geändert hat,
-        # und diese ist auch Bestandteil des PBF Files. Das PBF File zeigt noch auf GB statt auf UK.
-        # Am besten vollständigen PBFs nochmal komplett von UK herunterladen.
         # NEUE URL Update Pfade
         #'united_kingdom-england': 'england',
         "united_kingdom-england-bedfordshire": "bedfordshire",
