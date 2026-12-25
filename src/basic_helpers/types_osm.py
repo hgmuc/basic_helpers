@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from typing import Any, Literal, NamedTuple, Protocol, TypedDict, runtime_checkable
 
 import numpy as np

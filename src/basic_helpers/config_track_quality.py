@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from typing import Final
 
 from basic_helpers.types_osm import Quality
