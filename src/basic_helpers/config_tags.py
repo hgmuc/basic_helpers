@@ -700,12 +700,16 @@ GP_LIST: Final[set[str]] = {"guidepost", "route_marker", "map"}
 # SHOP_TYPES = set(["bakery", "convenience", "supermarket", "grocery", "dairy", "cheese", "kiosk", "food", "bicycle", "confectionery",
 #                  "pastry", "chocolate", "farm", "butcher", "deli", "water", "beverages",
 #                  "chemist", "pasta", "honey", "rice", "tortilla", "snacks"])
-# bakery;pastry, pastry;bakery, convenience;alcohol, coffee;tea, tea;coffee, butcher;convenience, bakery;convenience, alcohol;convenience, supermarket;convenience, convenience;beverages, convenience;supermarket, convenience;bakery, bakery;butcher, gas;convenience, mall;supermarket, butcher;deli, bakery;deli, convenience;greengrocer;butcher;clothes])
+# bakery;pastry, pastry;bakery, convenience;alcohol, coffee;tea, tea;coffee, butcher;convenience,
+# bakery;convenience, alcohol;convenience, supermarket;convenience, convenience;beverages, convenience;supermarket,
+# convenience;bakery, bakery;butcher, gas;convenience, mall;supermarket, butcher;deli, bakery;deli,
+# convenience;greengrocer;butcher;clothes])
 # "convenience;gas", "farm" (Hofladen), water (Trinkwasser), chemist (Drogerie)
 # "perfumery", "health_food", "nutition_supplements", "cannabis", "seafood", "wine", "outdoor", "coffee", "tea",
 # VENDING_TYPES = set(["drinks", "food", "coffee", "sweets", "water", "bread", "pizza", "milk", "ice_cream", "eggs", "snacks", "meat",
 #                     "cheese", "hot_drinks", "snack", "beverages"])
-# drinks;sweets, drinks;food, drinks;food;sweets, food;drinks, sweets;drinks, water;food, coffee;drinks, food;eggs, drinks;coffee, drinks;water, food;sweets, drinks;sweets;food, snacks;drinks, coffee;drinks;sweets
+# drinks;sweets, drinks;food, drinks;food;sweets, food;drinks, sweets;drinks, water;food, coffee;drinks, food;eggs, drinks;coffee,
+# drinks;water, food;sweets, drinks;sweets;food, snacks;drinks, coffee;drinks;sweets
 
 # Highways and waterways
 # WATERWAY_TYPES = ['river', 'stream', 'canal', 'ditch', 'rapids']
@@ -724,6 +728,21 @@ HIGHWAY_TYPES: Final[OsmHighwaySet] = {
     "tertiary",
     "tertiary_link",
     "road",
+}
+
+highway2id: Final[dict[OsmHighway, int]] = {
+    "trunk": 0,
+    "trunk_link": 1,
+    "raceway": 2,
+    "motorway": 3,
+    "motorway_link": 4,
+    "primary": 5,
+    "primary_link": 6,
+    "secondary": 7,
+    "secondary_link": 8,
+    "tertiary": 9,
+    "tertiary_link": 10,
+    "road": 11,
 }
 
 FOOTWAY_TYPES: Final[set[str]] = {
@@ -745,8 +764,6 @@ FOOTWAY_TYPES: Final[set[str]] = {
 
 CROSSING_TYPES: Final[set[str]] = {"crossing", "traffic_island", "island"}
 HIKING_HGWYS: Final[OsmHighwaySet] = {"trail", "via_ferrata", "bus_stop", "ladder"}
-
-highway2id: Final[dict[OsmHighway, int]] = {hgwy: id for hgwy, id in zip(HIGHWAY_TYPES, range(len(HIGHWAY_TYPES)))}
 
 WATERWAY_MEM_ROLES: Final[set[str]] = set(["main_stream", "side_stream", "anabranch", "tributary", "waterbody", "distributary"])
 
