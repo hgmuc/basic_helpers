@@ -7,25 +7,48 @@ and other related Python projects.
 
 ## Python environment
 
-- Python 3.14
-- Source code is located in src/basic_helpers/
-- Tests are located in tests/
-- Package configuration is in pyproject.toml
+- Python 3.13
+- Package manager: uv
+- Source code is located in `src/basic_helpers/`
+- Tests are located in `tests/`
+- Package configuration is in `pyproject.toml`
+- This repository may be part of a larger uv workspace.
+- The workspace provides the shared virtual environment and lockfile.
 
 ## Setup
 
-Install the package and development dependencies:
+When working within the parent uv workspace, install all workspace
+packages and optional development dependencies from the workspace root:
 
-    python -m pip install -e ".[dev,typecheck]"
+```powershell
+uv sync --all-packages --all-extras
+```
+
+When working with this repository independently:
+
+```powershell
+uv sync --all-extras
+```
+
+Do not use `pip install` to manage project dependencies.
 
 ## Validation
 
-Before submitting changes, run:
+Before submitting changes, run the following commands from the
+repository root:
 
-    ruff check .
-    ruff format --check .
-    mypy src/
-    pytest -m "not integration and not localdata"
+```powershell
+uv run --no-sync python -m ruff check .
+uv run --no-sync python -m ruff format --check .
+uv run --no-sync python -m mypy src
+uv run --no-sync python -m pytest -m "not integration and not localdata"
+```
+
+The `--no-sync` option prevents uv from modifying the existing
+environment during validation.
+
+If development dependencies are missing, synchronize the environment
+with the appropriate extras before running validation.
 
 ## Coding conventions
 
@@ -39,13 +62,33 @@ Before submitting changes, run:
 - Avoid relying on unordered set iteration.
 - Use pathlib for filesystem operations.
 
+## Dependency management
+
+- Manage dependencies through `pyproject.toml` and uv.
+- Keep runtime, development and type-checking dependencies separate.
+- Do not manually edit `uv.lock`.
+- Do not introduce a separate virtual environment when working
+  within the parent workspace.
+- Do not modify the parent workspace configuration unless explicitly
+  requested.
+- Do not modify dependencies in other workspace packages.
+
+## Windows development
+
+- Use PowerShell commands in Windows examples.
+- Prefer invoking Python tools using `python -m`.
+- Avoid relying on generated executable launchers.
+- Do not recreate the virtual environment to resolve execution errors
+  without first investigating the cause.
+- Do not change Windows security settings.
+
 ## Testing
 
 - Add or update tests for changed behaviour.
 - Unit tests must not require internet access.
 - Unit tests must not depend on external datasets.
 - Use pytest fixtures and temporary directories.
-- Mark tests requiring external data as integration or localdata.
+- Mark tests requiring external data as `integration` or `localdata`.
 
 ## Restrictions
 
@@ -53,3 +96,7 @@ Before submitting changes, run:
 - Do not perform broad refactoring unless requested.
 - Do not commit generated files.
 - Do not change public APIs without explaining the impact.
+- Do not modify other repositories in the workspace unless explicitly
+  requested.
+- Do not change the Python version or development tooling without
+  explicit approval.

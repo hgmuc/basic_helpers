@@ -17,7 +17,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -25,17 +25,23 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
       - name: Install dependencies
-        run: python -m pip install -e ".[dev,typecheck]"
+        run: uv sync --all-extras
 
       - name: Ruff lint
-        run: ruff check .
+        run: uv run --no-sync python -m ruff check .
 
       - name: Ruff format
-        run: ruff format --check .
+        run: uv run --no-sync python -m ruff format --check .
 
       - name: Tests
-        run: pytest -m "not integration and not localdata" --cov=basic_helpers
+        run: uv run --no-sync python -m pytest -m "not integration and not localdata" --cov=basic_helpers
 
       - name: Type checking
-        run: mypy src/
+        run: uv run --no-sync python -m mypy src/
