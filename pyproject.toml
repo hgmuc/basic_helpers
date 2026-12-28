@@ -57,6 +57,16 @@ select = [
     "B",
 ]
 
+ignore = [
+  "B905",  # Parameter strict in zip() not set
+]
+
+# Example
+#unfixable = [
+#  "F841",  # unused variable. ruff keeps the call, but mostly we want to get rid of it all
+#  "F601",  # automatic fix might obscure issue
+#]
+
 [tool.ruff.format]
 quote-style = "double"
 
